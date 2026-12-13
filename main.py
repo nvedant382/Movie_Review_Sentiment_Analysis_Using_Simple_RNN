@@ -16,7 +16,7 @@ def decode_review(encoded_review):
 def preprocess_text(text):
     words = text.lower().split()
     encoded_review = [word_index.get(word,2) + 3 for word in words]
-    padded_review = pad_sequences([encoded_review],padding="post",maxlen=500)
+    padded_review = pad_sequences([encoded_review],padding="pre",maxlen=500)
     return padded_review
 
 # Prediction Function 
